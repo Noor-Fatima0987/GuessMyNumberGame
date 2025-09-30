@@ -19,7 +19,7 @@ function GameOverScreen({numberRandom,roundsnumber,againStart}){
          <Image 
         //  resizeMode='fill'
            source={require('../assets/final.jpg')}
-           style={{flex:1,borderRadius:'50%',width:'100%'}}
+           style={{flex:1,borderRadius:300,width:'100%'}}
          />
        </View>
        <View style={style.startAgain}>

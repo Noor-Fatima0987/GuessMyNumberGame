@@ -8,15 +8,14 @@ import NumberOfGuess from "../components/NumberOfGuess";
 let minNumber=1;
 let maxNumber=100;
 
-function generateRandomNumber(min,max,exclude){
-  const randomNumber=Math.floor(Math.random()*(-min+max))+min;
-  if(randomNumber===exclude)
-  {
-    return generateRandomNumber(min,max,exclude);
+function generateRandomNumber(min, max, exclude) {
+  const rndNum = Math.floor(Math.random() * (max - min)) + min;
+
+  if (rndNum === exclude) {
+      return generateRandomNumber(min, max, exclude);
   }
-  else{
-    return randomNumber;
-  }
+
+  return rndNum;
 }
 
 

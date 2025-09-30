@@ -8,7 +8,7 @@ function primaryButton({children,onPress}){
         <Pressable 
         style={({pressed}) => pressed ? [styles.buttonInnerStyle,styles.pressed]: styles.buttonInnerStyle}
         onPress={onPress}
-        android_ripple={{color:'#2b24f2ff',foreground:true}}>
+        android_ripple={{color:'#0ca5f8ff',foreground:true}}>
         <Text style={styles.textStyle}>{children}</Text>
        {/* style={{opacity:0.75 }}  */}
         </Pressable>
