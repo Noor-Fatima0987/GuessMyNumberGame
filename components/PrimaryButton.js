@@ -1,41 +1,48 @@
-import { View,Text,StyleSheet ,Pressable} from "react-native";
+import { View, Text, StyleSheet, Pressable, Dimensions } from "react-native";
 
-
-function primaryButton({children,onPress}){
-   
-    return(
-      <View style={styles.buttonOuterStyle}>
-        <Pressable 
-        style={({pressed}) => pressed ? [styles.buttonInnerStyle,styles.pressed]: styles.buttonInnerStyle}
+function PrimaryButton({ children, onPress }) {
+  return (
+    <View style={styles.buttonOuterStyle}>
+      <Pressable
+        style={({ pressed }) =>
+          pressed
+            ? [styles.buttonInnerStyle, styles.pressed]
+            : styles.buttonInnerStyle
+        }
         onPress={onPress}
-        android_ripple={{color:'#0ca5f8ff',foreground:true}}>
+        android_ripple={{ color: "#0ca5f8ff", foreground: true }}
+      >
         <Text style={styles.textStyle}>{children}</Text>
-       {/* style={{opacity:0.75 }}  */}
-        </Pressable>
-      </View>
-    );
+      </Pressable>
+    </View>
+  );
 }
 
-export default primaryButton;
+export default PrimaryButton;
 
-const styles=StyleSheet.create({
-  buttonOuterStyle:{
-    margin:5,
-    overflow:'hidden',
-  },
-  buttonInnerStyle:{ 
-    elevation:4, 
-  },
-  textStyle:{
-    backgroundColor:'#4dbdfaff',
-    borderRadius:20,
-    textAlign:'center',
-    color:'black',
-    paddingVertical:5,
-    paddingHorizontal:10,
-  },
-  pressed:{
-    opacity:0.75,
-  },
 
+const deviceWidth = Dimensions.get("window").width;
+
+const styles = StyleSheet.create({
+  buttonOuterStyle: {
+    margin: deviceWidth < 380 ? 3 : 5,     
+    overflow: "hidden",
+  },
+  buttonInnerStyle: {
+    elevation: 4,
+    borderRadius: deviceWidth < 380 ? 15 : 20, 
+  },
+  textStyle: {
+    backgroundColor: "#4dbdfaff",
+    borderRadius: deviceWidth < 380 ? 15 : 20,
+    textAlign: "center",
+    color: "black",
+    paddingVertical: deviceWidth < 380 ? 4 : 8,  
+    paddingHorizontal: deviceWidth < 380 ? 8 : 12,
+    fontSize: deviceWidth < 380 ? 14 : 18,        
+    // fontWeight: "600",
+  },
+  pressed: {
+    opacity: 0.75,
+  },
 });

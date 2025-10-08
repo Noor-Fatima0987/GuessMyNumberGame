@@ -12,8 +12,10 @@ export default function App() {
   const [gameOver,setGameOver] = useState(false); 
   const [rounds,setrounds] = useState(0);
 
+  
+
   function gameAgainstart(){
-    console.log('noor');
+    // console.log('noor');
     setpickedNumber(null);
     setrounds(0);
     setGameOver(false);
@@ -25,35 +27,39 @@ export default function App() {
   }
 
   function onPickedHandler(chosenumber){
-     setpickedNumber(chosenumber);
+    setpickedNumber(chosenumber);
   }
   function overGame(){
     setGameOver(true);
   }
 
   let screen=<MainScreen userNumber={onPickedHandler}/>
+
   if(pickedNumber){
     screen=<GamePlayingScreen userChose={pickedNumber} gameOver={overGame} updateRounds={incrementRounds}/>
   }
+
   if(gameOver&& pickedNumber)
   {
     screen=< GameOverScreen numberRandom={pickedNumber} roundsnumber={rounds} againStart={gameAgainstart}/>
   }
 
+
   return (
    <LinearGradient 
-   colors={['#3c0ef0ff','#1574afff']}
-   style={styles.mainScreenContainer}> 
-   <ImageBackground 
-     source={require('./assets/download.jpg')}
-     resizeMode="cover"
-     style={styles.mainScreenContainer}
-     imageStyle={styles.screenContainer}
-   >
-   <SafeAreaView  style={styles.mainScreenContainer}>
-     {screen}
-   </SafeAreaView>
-   </ImageBackground>
+     colors={['#3c0ef0ff','#1574afff']}
+     style={styles.mainScreenContainer}> 
+     <ImageBackground 
+       source={require('./assets/download.jpg')}
+       resizeMode="cover"
+       style={styles.mainScreenContainer}
+       imageStyle={styles.screenContainer}
+     >
+      <SafeAreaView  style={styles.mainScreenContainer}>
+        {screen}
+      </SafeAreaView>
+      
+     </ImageBackground>
    </LinearGradient>
   );
 };

@@ -1,4 +1,4 @@
-import { StyleSheet ,Text,View ,Alert , FlatList} from "react-native";
+import { StyleSheet ,Text,View ,Alert , FlatList,useWindowDimensions} from "react-native";
 import { useState ,useEffect} from "react";
 import PrimaryButton from "../components/PrimaryButton";
 import Tittle from "../components/Tittle";
@@ -10,19 +10,19 @@ let maxNumber=100;
 
 function generateRandomNumber(min, max, exclude) {
   const rndNum = Math.floor(Math.random() * (max - min)) + min;
+  
 
   if (rndNum === exclude) {
       return generateRandomNumber(min, max, exclude);
   }
-
   return rndNum;
 }
-
 
 function gamePlayingScreen({userChose,gameOver,updateRounds}){
   const initalRandom=generateRandomNumber(1,100,userChose);
   const [randomGenerate,setRandomGenerate] = useState(initalRandom) ;
   const [gameRounds,setGameRounds] = useState([initalRandom]);
+  const { width, height } = useWindowDimensions();
   
 
   useEffect(()=>{
@@ -55,14 +55,11 @@ function gamePlayingScreen({userChose,gameOver,updateRounds}){
     setRandomGenerate(newRandonNumber);
     updateRounds();
     setGameRounds(roundsNumber =>[newRandonNumber,...roundsNumber]);
-    console.log(newRandonNumber, userChose);
+    // console.log(newRandonNumber, userChose);
   };
   const trunsNumber =gameRounds.length;
- return(
-  <View style={styles.mainContainer}>
-    <View  style={styles.opponentContainer}>
-      <Tittle> Opponent Guess</Tittle>
-    </View>
+
+  let content=(<>
     <View style={styles.numbercontainer}>
       <Text  style={styles.randomText}> 
        {randomGenerate}
@@ -87,15 +84,44 @@ function gamePlayingScreen({userChose,gameOver,updateRounds}){
        </View>
       </View>
     </View>
+  </>);
+
+  if ( width >500){
+    content=(<>
+     <View style={{flexDirection:'row',alignItems:'center'}}>
+      <View style={styles.buttonOne}>
+          <PrimaryButton onPress={()=> nextGuessHandler('lower')}> 
+           <Ionicons name="remove" size={23} color="black" />
+          </PrimaryButton>
+       </View>
+      <View style={styles.numbercontainer}>
+       <Text  style={styles.randomText}> 
+         {randomGenerate}
+       </Text>
+      </View>
+      <View  style={styles.buttonOne}>
+        <PrimaryButton onPress={()=> nextGuessHandler('greater')}>
+          <Ionicons name="add" size={23} color="black" />
+        </PrimaryButton>
+      </View>
+    </View>
+    </>);
+  }
+
+ return(
+  <View style={styles.mainContainer}>
+    <View  style={styles.opponentContainer}>
+      <Tittle> Opponent Guess</Tittle>
+    </View>
+    {content}
     <View style={styles.guessContainer}>
-        {/* {gameRounds.map(guessRounnd => <Text key={guessRounnd}> {guessRounnd} </Text>)} */}
-        <FlatList
+      <FlatList
         data={gameRounds}
         renderItem={(dataitem) => <NumberOfGuess 
           guess={dataitem.item} 
           truns={trunsNumber-dataitem.index} />}
-        keyExtractor={(item) => item}/>
-        
+        keyExtractor={(item) => item}
+      />
     </View>
   </View>
   
@@ -119,10 +145,11 @@ const styles=StyleSheet.create({
    borderRadius:20,
    marginBottom:40,
    padding:15,
+   
   },
   
   numbercontainer:{
-   width:'30%',
+   width:'20%',
    alignSelf:'center',  
    textAlign:'center',
    borderColor:'#85d0f9ff',
