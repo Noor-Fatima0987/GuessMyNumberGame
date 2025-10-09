@@ -1,15 +1,16 @@
-import {Text,View, StyleSheet } from 'react-native';
+import {Text,View, StyleSheet,Dimensions } from 'react-native';
 
 function NumberOfGuess({truns,guess}){
 return (
     <View style={style.trunnsContainer}>
-        <Text># {truns}</Text>
-        <Text>Opponent's Guess:  {guess}</Text>
+      <Text style={style.text}># {truns}</Text>
+      <Text style={style.text}>Opponent's Guess: {guess}</Text>
     </View>
 );
 };
 
 export default NumberOfGuess;
+const deviceWidth = Dimensions.get('window').width;
 
 const style=StyleSheet.create({
 trunnsContainer:{
@@ -18,10 +19,15 @@ borderWidth:2,
 borderRadius:20,
 justifyContent:'space-between',
 textAlign:'center',
-padding:8,
+padding: deviceWidth < 380 ? 6 : 10,         
+marginVertical: deviceWidth < 380 ? 6 : 10,
 backgroundColor:'#505bf3ff',
 flexDirection:'row',
-marginVertical:8,
 },
+text: {
+    color: 'white',
+    fontSize: deviceWidth < 380 ? 12 : 16,       // smaller font on small screens
+    // fontWeight: 'bold',
+  },
 
 });
